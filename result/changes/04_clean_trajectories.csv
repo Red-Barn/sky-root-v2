@@ -1,0 +1,13 @@
+﻿단계,단계 설명,구분,항목,전,후,증감,증감률_%,단위,비고
+04_clean_trajectories,정제 1단계 (스파이크 제거),변화,궤적 점(행) 수,4871428,4860946,-10482.0,-0.22,행,유효 트립(valid_clean)의 점 기준
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,  └ 구간 밖 제거,,0,,,행,
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,  └ 중복 시각 제거,,0,,,행,
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,  └ 스파이크 제거,,9598,,,행,
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,  └ 점 10개 미만 트립 제외,,884,,,행,"128건, 점 단위 CSV에는 남고 valid_clean=False로 표시"
+04_clean_trajectories,정제 1단계 (스파이크 제거),변화,유효 트립 수,58721,58593,-128.0,-0.22,건,
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,스파이크가 있던 트립 비율,,13.9,,,%,
+04_clean_trajectories,정제 1단계 (스파이크 제거),변화,"trip_summary 열 수 (n_points, valid_clean 추가)",25,27,2.0,8.0,개,
+04_clean_trajectories,정제 1단계 (스파이크 제거),산출물,data/csv/trips/trip_summary.csv,,64.79,,,MB,"233,825행 × 27열"
+04_clean_trajectories,정제 1단계 (스파이크 제거),산출물,result/clean/clean_summary.csv,,0.0,,,MB,8행 × 2열
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,점 단위 CSV 파일,,11,,,개,data\csv\clean/{날짜}.csv
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,실행 시간,,68.4,,,초,

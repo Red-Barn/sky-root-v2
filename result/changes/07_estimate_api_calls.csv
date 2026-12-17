@@ -1,0 +1,5 @@
+﻿단계,단계 설명,구분,항목,전,후,증감,증감률_%,단위,비고
+07_estimate_api_calls,Google API 호출 수·비용 견적,변화,호출 수 (트립마다 호출 → 가장 많이 묶었을 때),54055,30880,-23175.0,-42.87,회,1000m 스냅 + 가까운 터미널
+07_estimate_api_calls,Google API 호출 수·비용 견적,변화,비용 (50m·실제 격자 → 최소 조합),217.4,104.4,-113.0,-51.98,USD,
+07_estimate_api_calls,Google API 호출 수·비용 견적,산출물,result/routes/api_call_estimate.csv,,0.0,,,MB,8행 × 5열
+07_estimate_api_calls,Google API 호출 수·비용 견적,지표,실행 시간,,0.8,,,초,

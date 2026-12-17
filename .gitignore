@@ -1,0 +1,18 @@
+# 원본·중간 데이터 (LG U+ 원본은 비공개)
+/data/
+
+# 파이썬 캐시
+__pycache__/
+*.pyc
+
+# API 키
+.env
+.env.*
+
+# 개별 트립 궤적 이미지·지도 (LG U+ 원본에서 나온 개인 이동 경로라 비공개)
+/result/viz/final_sheets/
+/result/viz/refined_sheets/
+/result/viz/rule_sheets/
+/result/viz/sample_check_map.html
+/docs/ai_review/images/
+/docs/ai_review/v2_check/*.png

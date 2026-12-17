@@ -1,0 +1,5 @@
+﻿단계,단계 설명,구분,항목,전,후,증감,증감률_%,단위,비고
+10_fetch_directions,Google Directions API 호출,변화,응답이 저장된 표본 트립,10560,10560,0.0,0.0,건,
+10_fetch_directions,Google Directions API 호출,지표,이번 실행 호출 수,,0,,,회,캐시로 모두 처리
+10_fetch_directions,Google Directions API 호출,산출물,data/api/directions_raw.jsonl,,582.94,,,MB,
+10_fetch_directions,Google Directions API 호출,지표,실행 시간,,7.6,,,초,

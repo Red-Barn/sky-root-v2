@@ -1,0 +1,9 @@
+﻿단계,단계 설명,구분,항목,전,후,증감,증감률_%,단위,비고
+06_flag_midstay,경유 의심 표시,변화,trip_refined 열 수,19,25,6.0,31.58,개,체류 정보 6열 추가 (행은 그대로)
+06_flag_midstay,경유 의심 표시,변화,트립 수 (삭제 없음),54055,54055,0.0,0.0,건,
+06_flag_midstay,경유 의심 표시,지표,가장 긴 체류 20분 이상 트립,,6358,,,건,11.8%
+06_flag_midstay,경유 의심 표시,지표,경유 의심 트립 (flag_detour_stop),,1783,,,건,3.30%
+06_flag_midstay,경유 의심 표시,지표,가장 긴 체류 중앙값,,8.0,,,분,
+06_flag_midstay,경유 의심 표시,산출물,data/csv/trips/trip_refined.csv,,14.61,,,MB,"54,055행 × 25열"
+06_flag_midstay,경유 의심 표시,산출물,result/clean/midstay_summary.csv,,0.0,,,MB,10행 × 2열
+06_flag_midstay,경유 의심 표시,지표,실행 시간,,66.4,,,초,

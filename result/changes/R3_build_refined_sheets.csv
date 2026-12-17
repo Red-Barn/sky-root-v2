@@ -1,0 +1,9 @@
+﻿단계,단계 설명,구분,항목,전,후,증감,증감률_%,단위,비고
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,변화,폴더 파일 수 (실행 전 → 후),5,5,0.0,0.0,개,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,지표,이번 실행에서 새로 쓴 파일,,5,,,개,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,산출물,result/viz/refined_sheets/A_random100_1.png,,1.08,,,MB,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,산출물,result/viz/refined_sheets/A_random100_2.png,,0.9,,,MB,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,산출물,result/viz/refined_sheets/A_random100_3.png,,0.94,,,MB,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,산출물,result/viz/refined_sheets/A_random100_4.png,,1.04,,,MB,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,산출물,result/viz/refined_sheets/index.csv,,0.0,,,MB,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,지표,실행 시간,,26.1,,,초,

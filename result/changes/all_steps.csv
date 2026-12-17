@@ -1,0 +1,243 @@
+﻿단계,단계 설명,구분,항목,전,후,증감,증감률_%,단위,비고
+01_ingest_csv_profile,원본 CSV 점검,지표,원본 CSV 파일 수,,11,,,개,
+01_ingest_csv_profile,원본 CSV 점검,지표,원본 총 행 수,,10042990,,,행,
+01_ingest_csv_profile,원본 CSV 점검,지표,원본 총 트립 수(날짜별 합),,233825,,,건,
+01_ingest_csv_profile,원본 CSV 점검,변화,용량 (파일 → 자료형 지정 후 메모리),2081.3,1294.5,-786.8,-37.8,MB,범주형(category) 자료형으로 문자열 중복을 줄임
+01_ingest_csv_profile,원본 CSV 점검,지표,원본 전체 읽기 시간 합,,29.3,,,초,
+01_ingest_csv_profile,원본 CSV 점검,지표,결측 칸 수,,0,,,칸,
+01_ingest_csv_profile,원본 CSV 점검,지표,자료형 지정 열 수,,14,,,개,
+01_ingest_csv_profile,원본 CSV 점검,산출물,result/ingest/raw_csv_profile.csv,,0.0,,,MB,11행 × 10열
+01_ingest_csv_profile,원본 CSV 점검,지표,실행 시간,,32.2,,,초,
+02_diagnosis_cell_noise,위치 정밀도 진단,변화,원본 행 → 분석한 60초 연속 쌍,10042990,8661853,-1381137.0,-13.75,개,
+02_diagnosis_cell_noise,위치 정밀도 진단,지표,정지→정지 1분 이동 p10 / p50 / p90,,0.0 / 0.0 / 0.0,,,m,"쌍 3,567,531개, 좌표 변화 0.0%"
+02_diagnosis_cell_noise,위치 정밀도 진단,지표,보행→보행 1분 이동 p10 / p50 / p90,,49.9 / 50.1 / 70.7,,,m,"쌍 31,690개, 좌표 변화 100.0%"
+02_diagnosis_cell_noise,위치 정밀도 진단,지표,차량→차량 1분 이동 p10 / p50 / p90,,249.5 / 1060.8 / 2759.4,,,m,"쌍 2,120,961개, 좌표 변화 100.0%"
+02_diagnosis_cell_noise,위치 정밀도 진단,지표,차량 1분 이동 p95 → 환산 속도,,213.2,,,km/h,150km/h 정제 기준의 근거
+02_diagnosis_cell_noise,위치 정밀도 진단,산출물,result/diagnosis/cell_noise_summary.csv,,0.0,,,MB,3행 × 22열
+02_diagnosis_cell_noise,위치 정밀도 진단,지표,실행 시간,,26.2,,,초,
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),지표,원본 행 수(요약 전),,10042990,,,행,
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),변화,행 → 트립 요약 (1트립 = 1행),10042990,233825,-9809165.0,-97.67,행,
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),변화,규칙 적용: 출발지·도착지 각 1개,233825,211837,-21988.0,-9.4,건,
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),변화,규칙 적용: 도착지 = 공항 권역(운서동·용유동),233825,211603,-22222.0,-9.5,건,
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),변화,규칙 적용: 출발지 = 영종도·섬 밖(육지),233825,58766,-175059.0,-74.87,건,
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),변화,규칙 적용: 소요시간 ≥ 10분,233825,58721,-175104.0,-74.89,건,
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),변화,유효 트립 (전체 → 최종),233825,58721,-175104.0,-74.89,건,
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),지표,유효 트립 소요시간 중앙값,,89.0,,,분,
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),지표,유효 트립 서울/인천/경기,,17730 / 18424 / 22567,,,건,
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),산출물,data/csv/trips/trip_summary.csv,,62.99,,,MB,"233,825행 × 25열"
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),산출물,result/trips/funnel.csv,,0.0,,,MB,9행 × 4열
+03_define_trips,트립 정의 (수도권 육지 → 인천공항),지표,실행 시간,,67.7,,,초,
+04_clean_trajectories,정제 1단계 (스파이크 제거),변화,궤적 점(행) 수,4871428,4860946,-10482.0,-0.22,행,유효 트립(valid_clean)의 점 기준
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,  └ 구간 밖 제거,,0,,,행,
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,  └ 중복 시각 제거,,0,,,행,
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,  └ 스파이크 제거,,9598,,,행,
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,  └ 점 10개 미만 트립 제외,,884,,,행,"128건, 점 단위 CSV에는 남고 valid_clean=False로 표시"
+04_clean_trajectories,정제 1단계 (스파이크 제거),변화,유효 트립 수,58721,58593,-128.0,-0.22,건,
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,스파이크가 있던 트립 비율,,13.9,,,%,
+04_clean_trajectories,정제 1단계 (스파이크 제거),변화,"trip_summary 열 수 (n_points, valid_clean 추가)",25,27,2.0,8.0,개,
+04_clean_trajectories,정제 1단계 (스파이크 제거),산출물,data/csv/trips/trip_summary.csv,,64.79,,,MB,"233,825행 × 27열"
+04_clean_trajectories,정제 1단계 (스파이크 제거),산출물,result/clean/clean_summary.csv,,0.0,,,MB,8행 × 2열
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,점 단위 CSV 파일,,11,,,개,data\csv\clean/{날짜}.csv
+04_clean_trajectories,정제 1단계 (스파이크 제거),지표,실행 시간,,68.4,,,초,
+05_refine_trips,정제 2단계 (출발·도착 재정의),변화,트립 수,58593,54055,-4538.0,-7.74,건,
+05_refine_trips,정제 2단계 (출발·도착 재정의),변화,궤적 점 수,4860946,3014218,-1846728.0,-37.99,행,V자 제거 + 출발 전·도착 후 잘라냄 + 트립 제외
+05_refine_trips,정제 2단계 (출발·도착 재정의),변화,소요시간 중앙값 (1단계 전체 → 2단계 최종),89.0,59.0,-30.0,-33.71,분,
+05_refine_trips,정제 2단계 (출발·도착 재정의),변화,"소요시간 중앙값 (남은 트립만, 재정의 전 → 후)",90.0,59.0,-31.0,-34.44,분,같은 트립에서 줄어든 시간
+05_refine_trips,정제 2단계 (출발·도착 재정의),지표,V자 이탈 제거 점 / 트립,,15978 / 6810,,,점/건,
+05_refine_trips,정제 2단계 (출발·도착 재정의),지표,터미널 2km 미도달 제외,,1588,,,건,
+05_refine_trips,정제 2단계 (출발·도착 재정의),지표,출발 전 체류 잘라낸 트립,,6611,,,건,
+05_refine_trips,정제 2단계 (출발·도착 재정의),지표,배회 잘라낸 트립,,6754,,,건,
+05_refine_trips,정제 2단계 (출발·도착 재정의),지표,출발 법정동 수,,1170,,,개,
+05_refine_trips,정제 2단계 (출발·도착 재정의),산출물,data/csv/trips/trip_refined.csv,,11.41,,,MB,"54,055행 × 19열"
+05_refine_trips,정제 2단계 (출발·도착 재정의),산출물,data/csv/trips/sgg_names.csv,,0.0,,,MB,75행 × 2열
+05_refine_trips,정제 2단계 (출발·도착 재정의),산출물,result/clean/refine_summary.csv,,0.0,,,MB,19행 × 2열
+05_refine_trips,정제 2단계 (출발·도착 재정의),지표,실행 시간,,138.5,,,초,
+06_flag_midstay,경유 의심 표시,변화,trip_refined 열 수,19,25,6.0,31.58,개,체류 정보 6열 추가 (행은 그대로)
+06_flag_midstay,경유 의심 표시,변화,트립 수 (삭제 없음),54055,54055,0.0,0.0,건,
+06_flag_midstay,경유 의심 표시,지표,가장 긴 체류 20분 이상 트립,,6358,,,건,11.8%
+06_flag_midstay,경유 의심 표시,지표,경유 의심 트립 (flag_detour_stop),,1783,,,건,3.30%
+06_flag_midstay,경유 의심 표시,지표,가장 긴 체류 중앙값,,8.0,,,분,
+06_flag_midstay,경유 의심 표시,산출물,data/csv/trips/trip_refined.csv,,14.61,,,MB,"54,055행 × 25열"
+06_flag_midstay,경유 의심 표시,산출물,result/clean/midstay_summary.csv,,0.0,,,MB,10행 × 2열
+06_flag_midstay,경유 의심 표시,지표,실행 시간,,66.4,,,초,
+07_estimate_api_calls,Google API 호출 수·비용 견적,변화,호출 수 (트립마다 호출 → 가장 많이 묶었을 때),54055,30880,-23175.0,-42.87,회,1000m 스냅 + 가까운 터미널
+07_estimate_api_calls,Google API 호출 수·비용 견적,변화,비용 (50m·실제 격자 → 최소 조합),217.4,104.4,-113.0,-51.98,USD,
+07_estimate_api_calls,Google API 호출 수·비용 견적,산출물,result/routes/api_call_estimate.csv,,0.0,,,MB,8행 × 5열
+07_estimate_api_calls,Google API 호출 수·비용 견적,지표,실행 시간,,0.8,,,초,
+08_draw_sample,동별 층화 표본 추출,변화,출발 법정동 수 (전체 → 표본 대상),1170,528,-642.0,-54.87,개,
+08_draw_sample,동별 층화 표본 추출,변화,트립 수 (정제 2단계 → 모집단),54055,49989,-4066.0,-7.52,건,
+08_draw_sample,동별 층화 표본 추출,변화,트립 수 (모집단 → 표본),49989,10560,-39429.0,-78.88,건,
+08_draw_sample,동별 층화 표본 추출,변화,주말 비율 (모집단 → 표본),27.55,27.08,-0.47,-1.71,%p,작을수록 표본 편향이 작음
+08_draw_sample,동별 층화 표본 추출,변화,소요시간 중앙값 (모집단 → 표본),58.0,66.0,8.0,13.79,분,
+08_draw_sample,동별 층화 표본 추출,산출물,data/csv/sample/api_sample.csv,,2.94,,,MB,"10,560행 × 26열"
+08_draw_sample,동별 층화 표본 추출,산출물,result/sample/sample_summary.csv,,0.0,,,MB,9행 × 2열
+08_draw_sample,동별 층화 표본 추출,지표,실행 시간,,0.9,,,초,
+09_sample_quality,표본 품질 지표,변화,열 수 (표본 → 품질 지표 추가),26,33,7.0,26.92,개,
+09_sample_quality,표본 품질 지표,변화,1단계 → 2단계 점 수 (표본 합),980415,656589,-323826.0,-33.03,점,V자 제거 + 출발 전 + 도착 후 잘라냄
+09_sample_quality,표본 품질 지표,지표,V자 이탈 제거 트립 비율,,5.8,,,%,
+09_sample_quality,표본 품질 지표,지표,출발 전 체류 잘라낸 트립 비율,,22.8,,,%,
+09_sample_quality,표본 품질 지표,지표,우회율 2.5배 이상 트립 비율,,0.9,,,%,
+09_sample_quality,표본 품질 지표,산출물,data/csv/sample/sample_quality.csv,,3.61,,,MB,"10,560행 × 33열"
+09_sample_quality,표본 품질 지표,산출물,result/viz/sample_quality_summary.csv,,0.0,,,MB,10행 × 2열
+09_sample_quality,표본 품질 지표,지표,실행 시간,,31.5,,,초,
+10_fetch_directions,Google Directions API 호출,변화,응답이 저장된 표본 트립,10560,10560,0.0,0.0,건,
+10_fetch_directions,Google Directions API 호출,지표,이번 실행 호출 수,,0,,,회,캐시로 모두 처리
+10_fetch_directions,Google Directions API 호출,산출물,data/api/directions_raw.jsonl,,582.94,,,MB,
+10_fetch_directions,Google Directions API 호출,지표,실행 시간,,7.6,,,초,
+11_parse_directions,API 응답 → 경로·구간 표,변화,jsonl 줄 → 트립별 최신 응답,10560,10560,0.0,0.0,건,같은 트립 중복 호출은 마지막만 사용
+11_parse_directions,API 응답 → 경로·구간 표,변화,OK 응답 트립 → 후보 경로,10560,63352,52792.0,499.92,행,
+11_parse_directions,API 응답 → 경로·구간 표,변화,후보 경로 → 구간(step),63352,311540,248188.0,391.76,행,
+11_parse_directions,API 응답 → 경로·구간 표,지표,트립당 후보 경로 수 평균,,6.0,,,개,
+11_parse_directions,API 응답 → 경로·구간 표,지표,철도 포함 경로 비율,,42.6,,,%,
+11_parse_directions,API 응답 → 경로·구간 표,산출물,data/api/directions_raw.jsonl,,582.94,,,MB,입력
+11_parse_directions,API 응답 → 경로·구간 표,산출물,data/csv/routes/routes.csv,,78.9,,,MB,"63,352행 × 18열"
+11_parse_directions,API 응답 → 경로·구간 표,산출물,data/csv/routes/steps.csv,,152.46,,,MB,"311,540행 × 13열"
+11_parse_directions,API 응답 → 경로·구간 표,지표,실행 시간,,93.8,,,초,
+12_trip_metrics,트립별 소요시간 지표,변화,표본 트립 → 경로가 있는 트립,10560,10560,0.0,0.0,건,
+12_trip_metrics,트립별 소요시간 지표,변화,열 수 (표본 → 지표 추가),26,55,29.0,111.54,개,Google 특징 17 + 비율·차이 8 + 기타 4
+12_trip_metrics,트립별 소요시간 지표,변화,소요시간 중앙값 (실제 → 첫 탑승~2km 추천),66.0,83.2,17.2,26.06,분,
+12_trip_metrics,트립별 소요시간 지표,지표,주 지표: 첫 탑승~2km ÷ 실제 (가중 중앙값),,1.17,,,배,
+12_trip_metrics,트립별 소요시간 지표,지표,주 지표: 첫 탑승~2km − 실제 (가중 중앙값),,10.0,,,분,
+12_trip_metrics,트립별 소요시간 지표,지표,주 지표: 1.5배 이상 느린 트립 비율,,31.0,,,%,
+12_trip_metrics,트립별 소요시간 지표,지표,보조 지표: 탑승 전 접근·대기 (가중 중앙값),,17.4,,,분,
+12_trip_metrics,트립별 소요시간 지표,지표,이전 주 지표: 조회~도착 ÷ 실제 (가중 중앙값),,1.61,,,배,
+12_trip_metrics,트립별 소요시간 지표,산출물,data/csv/metrics/trip_metrics.csv,,6.33,,,MB,"10,560행 × 55열"
+12_trip_metrics,트립별 소요시간 지표,산출물,result/metrics/metrics_summary.csv,,0.0,,,MB,32행 × 12열
+12_trip_metrics,트립별 소요시간 지표,지표,실행 시간,,1.8,,,초,
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,검정한 트립 / 동,,"10,560 / 528",,,건/개,
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,기준 비율 (수도권 전체 가중 중앙값),,1.174,,,배,
+13_hypothesis_a,가설 A 검정 (소요시간 격차),변화,동 분류: 전체 → A1 기각(실제와 다름),528,268,-260.0,-49.24,개,
+13_hypothesis_a,가설 A 검정 (소요시간 격차),변화,동 분류: 전체 → 전체보다 유의하게 불리,528,107,-421.0,-79.73,개,
+13_hypothesis_a,가설 A 검정 (소요시간 격차),변화,동 분류: 전체 → 전체보다 유의하게 유리,528,59,-469.0,-88.83,개,
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A3 인천 vs 서울 중앙 비율 배수 (95% CI),,1.12 (1.03~1.23),,,배,r=0.17
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A3 경기 vs 서울 중앙 비율 배수 (95% CI),,1.29 (1.25~1.33),,,배,r=0.37
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A3 경기 vs 인천 중앙 비율 배수 (95% CI),,1.15 (1.05~1.26),,,배,r=0.14
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A3 Kruskal–Wallis H,,836.5,,,,p=2.3e-182
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A4 0-5시 비율 중앙값,,1.42,,,배,"트립 1,592"
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A4 5-9시 비율 중앙값,,1.28,,,배,"트립 4,024"
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A4 9-16시 비율 중앙값,,1.11,,,배,"트립 3,562"
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A4 16-20시 비율 중앙값,,1.1,,,배,"트립 1,140"
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A4 20-24시 비율 중앙값,,1.52,,,배,트립 242
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A5 접근·대기 전체 중앙값(가중),,17.4,,,분,15분 이상 67.0%
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A5 접근·대기 서울 중앙값(가중),,14.0,,,분,15분 이상 46.5%
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A5 접근·대기 인천 중앙값(가중),,18.0,,,분,15분 이상 70.4%
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A5 접근·대기 경기 중앙값(가중),,20.7,,,분,15분 이상 79.2%
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A5 접근·대기 0-5시 중앙값(가중),,32.5,,,분,15분 이상 87.6%
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A5 접근·대기 5-9시 중앙값(가중),,17.0,,,분,15분 이상 65.2%
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A5 접근·대기 9-16시 중앙값(가중),,15.8,,,분,15분 이상 61.3%
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A5 접근·대기 16-20시 중앙값(가중),,16.0,,,분,15분 이상 62.9%
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A5 접근·대기 20-24시 중앙값(가중),,16.3,,,분,15분 이상 63.6%
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A6 전체 트립 서울 비율(가중),,1.052,,,배,"트립 3,580"
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A6 전체 트립 인천 비율(가중),,1.145,,,배,"트립 1,420"
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A6 전체 트립 경기 비율(가중),,1.335,,,배,"트립 5,560"
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A6 대중교통 정황 트립 서울 비율(가중),,0.999,,,배,"트립 2,684"
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A6 대중교통 정황 트립 인천 비율(가중),,0.928,,,배,트립 552
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A6 대중교통 정황 트립 경기 비율(가중),,1.233,,,배,"트립 2,734"
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A7 전체 실제가 추천보다 느린 정황 트립,,41.3,,,%,손실 중앙값 15.0분
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A7 서울 실제가 추천보다 느린 정황 트립,,50.6,,,%,손실 중앙값 15.1분
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A7 인천 실제가 추천보다 느린 정황 트립,,57.1,,,%,손실 중앙값 11.1분
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,A7 경기 실제가 추천보다 느린 정황 트립,,28.9,,,%,손실 중앙값 16.9분
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,견고성: 불리 동 겹침 범위,,72.0~90.7,,,%,
+13_hypothesis_a,가설 A 검정 (소요시간 격차),산출물,result/stats/a1_a2_by_dong.csv,,0.07,,,MB,528행 × 20열
+13_hypothesis_a,가설 A 검정 (소요시간 격차),산출물,result/stats/a3_regions.csv,,0.0,,,MB,4행 × 8열
+13_hypothesis_a,가설 A 검정 (소요시간 격차),산출물,result/stats/a4_timebands.csv,,0.0,,,MB,5행 × 5열
+13_hypothesis_a,가설 A 검정 (소요시간 격차),산출물,result/stats/a5_access.csv,,0.0,,,MB,9행 × 10열
+13_hypothesis_a,가설 A 검정 (소요시간 격차),산출물,result/stats/a6_transit_regions.csv,,0.0,,,MB,8행 × 9열
+13_hypothesis_a,가설 A 검정 (소요시간 격차),산출물,result/stats/a7_time_loss.csv,,0.0,,,MB,4행 × 8열
+13_hypothesis_a,가설 A 검정 (소요시간 격차),산출물,result/stats/robustness.csv,,0.0,,,MB,5행 × 8열
+13_hypothesis_a,가설 A 검정 (소요시간 격차),지표,실행 시간,,21.0,,,초,
+14_priority,개선 우선순위,변화,동 수 (전체 → 순위 대상),528,107,-421.0,-79.73,개,A2 '전체보다 유의하게 불리'만
+14_priority,개선 우선순위,지표,1위 동,,고양시 행신동,,,,이용자 영향 6.4건/일
+14_priority,개선 우선순위,지표,1위 시군구,,경기 고양시,,,,이용자 영향 합 18.8건/일
+14_priority,개선 우선순위,지표,순위 대상 동의 이용자 영향 합,,97.8,,,건/일,
+14_priority,개선 우선순위,지표,"순위 대상 동의 하루 영향 트립(하한, 자가용 포함) 합",,318.2,,,건/일,
+14_priority,개선 우선순위,지표,Top 20 지역,,경기 18 · 인천 2,,,개 동,
+14_priority,개선 우선순위,지표,민감도 Top20 겹침: 축소 5,,19,,,/20,
+14_priority,개선 우선순위,지표,민감도 Top20 겹침: 축소 20,,18,,,/20,
+14_priority,개선 우선순위,지표,민감도 Top20 겹침: 기준 2.0배,,13,,,/20,
+14_priority,개선 우선순위,지표,민감도 Top20 겹침: 경유 의심 제외,,20,,,/20,
+14_priority,개선 우선순위,지표,민감도 Top20 겹침: 이전 기준 (자가용 포함 하루 영향 트립),,12,,,/20,
+14_priority,개선 우선순위,산출물,result/stats/priority_by_dong.csv,,0.05,,,MB,528행 × 18열
+14_priority,개선 우선순위,산출물,result/stats/priority_by_sgg.csv,,0.0,,,MB,31행 × 7열
+14_priority,개선 우선순위,산출물,result/stats/priority_sensitivity.csv,,0.0,,,MB,6행 × 3열
+14_priority,개선 우선순위,지표,실행 시간,,1.8,,,초,
+15_route_overlap,실제 궤적 ↔ 추천 경로 겹침,지표,이번 실행에서 계산한 날짜 / 트립,,"11 / 10,560",,,일/건,
+15_route_overlap,실제 궤적 ↔ 추천 경로 겹침,변화,트립 수 (지표 입력 → 겹침 지표 계산 가능),10560,10556,-4.0,-0.04,건,중간 점 5개 미만은 NaN
+15_route_overlap,실제 궤적 ↔ 추천 경로 겹침,지표,cov_bestfit 중앙값 (실제 ↔ 가장 비슷한 추천 경로),,0.862,,,,
+15_route_overlap,실제 궤적 ↔ 추천 경로 겹침,지표,base_rand_set 중앙값 (무작위 다른 동 ↔ 추천 묶음),,0.387,,,,
+15_route_overlap,실제 궤적 ↔ 추천 경로 겹침,지표,cov_best 중앙값 (실제 ↔ 최단 도착 경로),,0.605,,,,
+15_route_overlap,실제 궤적 ↔ 추천 경로 겹침,지표,base_alt 중앙값 (추천끼리),,0.712,,,,
+15_route_overlap,실제 궤적 ↔ 추천 경로 겹침,지표,base_rand 중앙값 (무작위 다른 동),,0.258,,,,
+15_route_overlap,실제 궤적 ↔ 추천 경로 겹침,지표,실제 점 → 최단 도착 경로 거리 중앙값,,551.0,,,m,
+15_route_overlap,실제 궤적 ↔ 추천 경로 겹침,산출물,data/csv/metrics/route_overlap.csv,,1.94,,,MB,"10,560행 × 14열"
+15_route_overlap,실제 궤적 ↔ 추천 경로 겹침,지표,실행 시간,,866.4,,,초,
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,변화,트립 수 (지표 × 겹침 → 겹침 계산 가능),10560,10556,-4.0,-0.04,건,
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,지표,추천 묶음(최대 6개) 밖 트립,,39.4,,,%,"95% CI 38.4~40.3, 가중 34.6%"
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,지표,무작위 다른 동 궤적이 묶음 안,,12.0,,,%,"실제 60.6%, B2 p=0"
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,지표,최단 경로 1개와 일치 (이전 기준),,32.6,,,%,
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,지표,Spearman ρ (cov_bestfit vs 소요 비율),,-0.218,,,,p=7.8e-114
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,지표,정황 트립 실제 − 추천 중앙값: 묶음 안 / 밖,,-2.9 / -13.8,,,분,Mann–Whitney p=3.6e-21
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,변화,동 수 (B 검정 가능 → 추천 밖이 유의하게 많음),528,103,-425.0,-80.49,개,
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,지표,최종 결론: 해당 없음,,353,,,개 동,
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,지표,최종 결론: 소요시간 격차(A),,72,,,개 동,
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,지표,최종 결론: 경로 불일치(B),,68,,,개 동,
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,지표,최종 결론: 개선 우선(A·B),,35,,,개 동,
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,산출물,result/stats/b_overall.csv,,0.0,,,MB,4행 × 16열
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,산출물,result/stats/b_by_dong.csv,,0.03,,,MB,528행 × 9열
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,산출물,result/stats/b_regions.csv,,0.0,,,MB,3행 × 3열
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,산출물,result/stats/b_sensitivity.csv,,0.0,,,MB,6행 × 6열
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,산출물,result/stats/a_fit_route_sensitivity.csv,,0.0,,,MB,2행 × 9열
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,산출물,result/stats/b_transit_loss.csv,,0.0,,,MB,8행 × 7열
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,산출물,result/stats/final_priority.csv,,0.09,,,MB,528행 × 30열
+16_hypothesis_b,가설 B 검정 (추천 묶음 밖 이동) + 최종 결론,지표,실행 시간,,8.8,,,초,
+17_report_figures,보고서 그림,지표,만든 그림 수,,8,,,개,
+17_report_figures,보고서 그림,산출물,result/figures/01_funnel.png,,0.05,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/02_dong_ratio_map.png,,0.49,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/03_region_ratio.png,,0.06,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/04_timeband_ratio.png,,0.05,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/05_priority_top15.png,,0.13,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/06_route_overlap.png,,0.06,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/07_access_wait.png,,0.07,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/08_time_loss.png,,0.06,,,MB,
+17_report_figures,보고서 그림,지표,실행 시간,,1.6,,,초,
+R1_build_sample_map,표본 정제 확인 지도(HTML),변화,폴더 파일 수 (실행 전 → 후),5,2,-3.0,-60.0,개,
+R1_build_sample_map,표본 정제 확인 지도(HTML),지표,이번 실행에서 새로 쓴 파일,,1,,,개,
+R1_build_sample_map,표본 정제 확인 지도(HTML),산출물,result/viz/sample_check_map.html,,3.34,,,MB,
+R1_build_sample_map,표본 정제 확인 지도(HTML),지표,실행 시간,,15.8,,,초,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,변화,폴더 파일 수 (실행 전 → 후),21,21,0.0,0.0,개,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,지표,이번 실행에서 새로 쓴 파일,,21,,,개,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f10_stop_wait_1.png,,1.15,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f10_stop_wait_2.png,,1.17,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f1_random_1.png,,1.07,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f1_random_2.png,,1.01,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f2_vee_1.png,,1.1,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f2_vee_2.png,,1.14,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f3_stay_1.png,,1.09,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f3_stay_2.png,,1.13,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f4_tail_1.png,,1.13,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f4_tail_2.png,,1.14,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f5_gap_1.png,,1.04,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f5_gap_2.png,,1.11,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f6_fast_1.png,,1.09,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f6_fast_2.png,,1.15,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f7_gap10_1.png,,1.11,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f7_gap10_2.png,,1.1,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f8_detour_kept_1.png,,0.79,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f8_detour_kept_2.png,,0.79,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f9_detour_stop_1.png,,1.04,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/f9_detour_stop_2.png,,1.09,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,산출물,result/viz/final_sheets/index.csv,,0.03,,,MB,
+R2_build_final_sheets,정제 2단계 최종 검토 시트,지표,실행 시간,,58.4,,,초,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,변화,폴더 파일 수 (실행 전 → 후),5,5,0.0,0.0,개,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,지표,이번 실행에서 새로 쓴 파일,,5,,,개,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,산출물,result/viz/refined_sheets/A_random100_1.png,,1.08,,,MB,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,산출물,result/viz/refined_sheets/A_random100_2.png,,0.9,,,MB,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,산출물,result/viz/refined_sheets/A_random100_3.png,,0.94,,,MB,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,산출물,result/viz/refined_sheets/A_random100_4.png,,1.04,,,MB,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,산출물,result/viz/refined_sheets/index.csv,,0.0,,,MB,
+R3_build_refined_sheets,정제 2단계 전·후 비교 시트,지표,실행 시간,,26.1,,,초,
+R4_build_rule_sheets,정제 규칙 검토 시트,변화,폴더 파일 수 (실행 전 → 후),2,2,0.0,0.0,개,
+R4_build_rule_sheets,정제 규칙 검토 시트,지표,이번 실행에서 새로 쓴 파일,,2,,,개,
+R4_build_rule_sheets,정제 규칙 검토 시트,산출물,result/viz/rule_sheets/A_loiter_trimmed.png,,0.93,,,MB,
+R4_build_rule_sheets,정제 규칙 검토 시트,산출물,result/viz/rule_sheets/B_excluded_high_detour_raw.png,,0.15,,,MB,
+R4_build_rule_sheets,정제 규칙 검토 시트,지표,실행 시간,,18.3,,,초,

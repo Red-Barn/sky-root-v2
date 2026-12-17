@@ -1,0 +1,5 @@
+﻿단계,단계 설명,구분,항목,전,후,증감,증감률_%,단위,비고
+R1_build_sample_map,표본 정제 확인 지도(HTML),변화,폴더 파일 수 (실행 전 → 후),5,2,-3.0,-60.0,개,
+R1_build_sample_map,표본 정제 확인 지도(HTML),지표,이번 실행에서 새로 쓴 파일,,1,,,개,
+R1_build_sample_map,표본 정제 확인 지도(HTML),산출물,result/viz/sample_check_map.html,,3.34,,,MB,
+R1_build_sample_map,표본 정제 확인 지도(HTML),지표,실행 시간,,15.8,,,초,

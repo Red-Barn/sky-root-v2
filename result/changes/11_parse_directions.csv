@@ -1,0 +1,10 @@
+﻿단계,단계 설명,구분,항목,전,후,증감,증감률_%,단위,비고
+11_parse_directions,API 응답 → 경로·구간 표,변화,jsonl 줄 → 트립별 최신 응답,10560,10560,0.0,0.0,건,같은 트립 중복 호출은 마지막만 사용
+11_parse_directions,API 응답 → 경로·구간 표,변화,OK 응답 트립 → 후보 경로,10560,63352,52792.0,499.92,행,
+11_parse_directions,API 응답 → 경로·구간 표,변화,후보 경로 → 구간(step),63352,311540,248188.0,391.76,행,
+11_parse_directions,API 응답 → 경로·구간 표,지표,트립당 후보 경로 수 평균,,6.0,,,개,
+11_parse_directions,API 응답 → 경로·구간 표,지표,철도 포함 경로 비율,,42.6,,,%,
+11_parse_directions,API 응답 → 경로·구간 표,산출물,data/api/directions_raw.jsonl,,582.94,,,MB,입력
+11_parse_directions,API 응답 → 경로·구간 표,산출물,data/csv/routes/routes.csv,,78.9,,,MB,"63,352행 × 18열"
+11_parse_directions,API 응답 → 경로·구간 표,산출물,data/csv/routes/steps.csv,,152.46,,,MB,"311,540행 × 13열"
+11_parse_directions,API 응답 → 경로·구간 표,지표,실행 시간,,93.8,,,초,

@@ -1,0 +1,6 @@
+﻿단계,단계 설명,구분,항목,전,후,증감,증감률_%,단위,비고
+R4_build_rule_sheets,정제 규칙 검토 시트,변화,폴더 파일 수 (실행 전 → 후),2,2,0.0,0.0,개,
+R4_build_rule_sheets,정제 규칙 검토 시트,지표,이번 실행에서 새로 쓴 파일,,2,,,개,
+R4_build_rule_sheets,정제 규칙 검토 시트,산출물,result/viz/rule_sheets/A_loiter_trimmed.png,,0.93,,,MB,
+R4_build_rule_sheets,정제 규칙 검토 시트,산출물,result/viz/rule_sheets/B_excluded_high_detour_raw.png,,0.15,,,MB,
+R4_build_rule_sheets,정제 규칙 검토 시트,지표,실행 시간,,18.3,,,초,

@@ -1,0 +1,11 @@
+﻿단계,단계 설명,구분,항목,전,후,증감,증감률_%,단위,비고
+17_report_figures,보고서 그림,지표,만든 그림 수,,8,,,개,
+17_report_figures,보고서 그림,산출물,result/figures/01_funnel.png,,0.05,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/02_dong_ratio_map.png,,0.49,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/03_region_ratio.png,,0.06,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/04_timeband_ratio.png,,0.05,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/05_priority_top15.png,,0.13,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/06_route_overlap.png,,0.06,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/07_access_wait.png,,0.07,,,MB,
+17_report_figures,보고서 그림,산출물,result/figures/08_time_loss.png,,0.06,,,MB,
+17_report_figures,보고서 그림,지표,실행 시간,,1.6,,,초,

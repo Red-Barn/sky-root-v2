@@ -1,0 +1,9 @@
+# sky-root-v2
+pandas>=2.0
+numpy
+scipy
+shapely>=2.0
+matplotlib
+requests          # 10단계 Google API 호출에만 필요
+python-dotenv     # 10단계 .env 의 API 키 읽기에만 필요
+pillow            # docs/ai_review 검토 이미지 자르기에만 필요
